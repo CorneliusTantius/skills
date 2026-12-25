@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet UI, the visual guide</title>
+<link rel="stylesheet" href="assets/quiet.css">
+<style>
+@font-face{font-family:Pixel;src:url(assets/pixel.woff2) format("woff2")}
+main{width:min(1040px,100% - 40px);margin:0 auto;padding:72px 0 120px;display:grid;grid-template-columns:minmax(0,1fr);gap:88px}
+h1{font:400 50px/1.1 Pixel,monospace;-webkit-font-smoothing:none}
+h2{font:400 30px/1.2 Pixel,monospace;-webkit-font-smoothing:none;margin-bottom:var(--s2)}
+dialog h2{font:600 var(--text)/1.4 system-ui,sans-serif;-webkit-font-smoothing:antialiased;margin-bottom:0}
+.lead{max-width:36em;margin-top:var(--s4);font-size:17px}
+section>.dim{max-width:44em;margin-bottom:var(--s6)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--s3)}
+.swatches div{display:grid;gap:2px;font-size:var(--small)}
+.swatches i{height:72px;margin-bottom:var(--s1);border:1px solid var(--line);border-radius:var(--round);background:var(--c)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--s3)}
+.stack>p:first-child{font-size:var(--small);color:var(--dim)}
+.amount{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3)}.amount .meter{grid-column:1/-1}
+.sizes p{line-height:1.5}
+.you{justify-self:end;max-width:85%;padding:var(--s2) var(--s4);border-radius:var(--rounder);background:var(--surface);color:color-mix(in srgb,var(--fg),var(--dim) 65%)}
+/* The loud one, to compare with. Nothing here is from the skill. */
+.loud{padding:16px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#312e81);box-shadow:0 12px 40px #6366f166;color:#fff;font-size:14px}
+.loud h3{font-size:20px}.loud p{margin:8px 0}.loud .tags{display:flex;flex-wrap:wrap;gap:6px}.loud .tags span{padding:2px 10px;border-radius:99px;background:#22c55e;color:#052e16;font-weight:700;font-size:12px}
+.loud .tags span+span{background:#f59e0b;color:#451a03}.loud .tags span+span+span{background:#ec4899;color:#500724}.loud .tags{margin-bottom:12px}
+.loud b.go{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:8px;background:#6366f1}.loud b.go+b{background:#22c55e;color:#052e16}
+@media(max-width:700px){main{padding-top:48px;gap:64px}h1{font-size:40px}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Quiet UI</h1><p class="lead dim">What matters is lit. Everything else steps back.</p></header>
+
+<section><h2>The same task, twice</h2><p class="dim">Both say that the photos are done. One of them needs you to read it.</p>
+  <div class="two">
+    <div class="stack"><p>Loud</p><div class="loud" role="img" aria-label="A loud card with a gradient, three coloured tags, a long text and two buttons"><h3>🎉 Task completed successfully!</h3><div class="tags"><span>DONE</span><span>IMAGES</span><span>HIGH PRIORITY</span></div><p>Great news! The agent has successfully finished optimizing all of the menu photos for your website. In total 24 images were processed, and the overall page weight went down from 12.4 MB to only 1.1 MB, which is a massive improvement!</p><b class="go">View results</b><b class="go">Share</b></div></div>
+    <div class="stack"><p>Quiet</p><article class="card"><div class="top"><i class="light"></i><button class="open" data-open="photos">Make the menu photos small</button><small>Done · 2 min</small></div><ul><li>24 photos, 12.4 MB to 1.1 MB</li><li>Checked on a small screen</li></ul></article></div>
+  </div>
+</section>
+
+<section><h2>Colours</h2><p class="dim">Greys without a tint and one silver. The last three only say how something is.</p>
+  <div class="swatches" id="colours"></div></section>
+
+<section><h2>Text</h2><p class="dim">System font, three sizes. Order comes from the greys, not from size.</p>
+  <div class="sizes"><p style="font-size:var(--title);font-weight:600">Menu photos</p><p>The page now loads on a phone in one second.</p><p class="dim" style="font-size:var(--small)">Coder · 2 min ago</p></div></section>
+
+<section><h2>Controls</h2><p class="dim">One filled button in a view. Try them with the Tab key: they light up.</p>
+  <div class="stack"><div class="row"><button class="button primary">Add account</button><button class="button">Try again</button><button class="button quiet">Cancel</button><button class="button" disabled>Sending</button><button class="button quiet icon" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9M16 5.5v5M8 13.5v5"/></svg></button></div>
+  <label class="field" style="max-width:400px">Name<input class="input" placeholder="For example bakery"></label></div></section>
+
+<section><h2>Cards</h2><p class="dim">A name, how it is, and three points at most. A tap opens the rest. What is over shrinks to a line.</p>
+  <div class="stack"><p class="you">make the menu photos small, and find out why the shop page is slow</p>
+  <article class="card"><div class="top"><i class="light busy"></i><button class="open" data-open="photos">Make the menu photos small</button><small>Working · 1 min</small></div><div class="steps" role="img" aria-label="Step 3 of 5"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i></div></article>
+  <article class="card"><div class="top"><i class="light failed"></i><button class="open" data-open="photos">Find what slows the shop page</button><small>Failed · 12 s</small></div><ul><li>The shop page does not answer</li><li>Start it, then try again</li></ul></article>
+  <article class="card"><div class="top"><i class="light waiting"></i><button class="open" data-open="photos">Write a post about the cookies</button><small>Waiting</small></div></article>
+  <article class="card over"><div class="top"><i class="light"></i><button class="open" data-open="photos">Change the opening hours</button><small>Concluded</small></div></article></div></section>
+
+<section><h2>Rows and amounts</h2><p class="dim">Many of the same stay closed, with a count. Amounts are bars with the number written out.</p>
+  <div class="two"><ul class="list"><li><details open><summary><b>bakery</b><small>12 memories</small></summary><p class="more">The menu photos are in assets/menu.</p></details></li><li><details><summary><b>shop</b><small>4 memories</small></summary><p class="more">Prices are in euro.</p></details></li></ul>
+  <div class="stack"><div class="amount"><span>This week</span><span class="dim">42%, new on Monday</span><i class="meter" style="--used:42%"></i></div><div class="amount"><span>Today</span><span class="dim">Full, new at 18:00</span><i class="meter full" style="--used:100%"></i></div></div></div></section>
+
+<section><h2>Popups</h2><p class="dim">For reading in peace, and for asking before something is gone. On a phone they come from the bottom.</p>
+  <div class="row"><button class="button" data-open="photos">Open an answer</button><button class="button quiet" data-open="clear">Clear the chat</button></div></section>
+
+<section><h2>On its way</h2><p class="dim">The shape of what comes, or three dots while an answer is written.</p>
+  <div class="two"><div class="stack"><i class="shape"></i><i class="shape"></i></div><div><span class="dots" role="img" aria-label="Writing"><i></i><i></i><i></i></span></div></div></section>
+</main>
+
+<dialog class="modal" id="photos" closedby="any" aria-label="Make the menu photos small"><header><h2>Make the menu photos small</h2><button class="button quiet icon" aria-label="Close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="body"><p>All 24 photos are now 800 pixels wide. The page went from 12.4 MB to 1.1 MB, and I looked at it on a small screen.</p><ul class="list"><li><details><summary><b>What you asked</b></summary><p class="more">make the menu photos small</p></details></li></ul></div></dialog>
+<dialog class="modal small" id="clear" closedby="any" aria-label="Clear this chat?"><header><h2>Clear this chat?</h2></header><div class="body"><p class="dim">Its messages and cards are gone for good.</p><div class="choice"><button class="button quiet" data-close>Keep it</button><button class="button primary" data-close>Clear chat</button></div></div></dialog>
+
+<script>
+const names = { bg: "Ground", surface: "Card", raised: "Button", fg: "Text", dim: "About it", accent: "Silver", good: "Done", busy: "At work", danger: "Wrong" }, values = getComputedStyle(document.documentElement);
+colours.innerHTML = Object.entries(names).map(([k, n]) => `<div><i style="--c:var(--${k})"></i>${n}<span class="dim">${values.getPropertyValue(`--${k}`)}</span></div>`).join("");
+document.onclick = ({ target }) => {
+  const open = target.closest("[data-open]"), close = target.closest("[data-close]");
+  if (open) document.getElementById(open.dataset.open).showModal();
+  if (close) close.closest("dialog").close();
+};
+</script>
+</body>
+</html>

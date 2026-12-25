@@ -1,0 +1,7 @@
+{
+  "name": "skills",
+  "description": "Cornelius's own skills. The first is quiet-ui, a calm, dark and silver design taste for apps and websites.",
+  "version": "0.1.0",
+  "author": { "name": "Cornelius Tantius" },
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "cornelius",
+  "description": "Cornelius's own skills for AI agents.",
+  "owner": { "name": "Cornelius Tantius" },
+  "plugins": [{ "name": "skills", "source": "./", "description": "Cornelius's own skills, all of them together." }]
+}

@@ -1,0 +1,110 @@
+/* Quiet UI. Every colour, size and timing is here; parts below use only these. */
+:root{
+  color-scheme:dark;
+  --bg:#0d0d0e;--surface:#161617;--raised:#202022;--line:rgb(255 255 255/.08);--line-lit:rgb(255 255 255/.2);
+  --fg:#eeeeef;--dim:#9b9b9e;--accent:#cfcfd1;--on-accent:#161617;
+  --good:#a5c4ae;--busy:#d3c394;--danger:#e08f89; /* only to say how something is */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;
+  --small:13px;--text:15px;--title:22px;
+  --round:10px;--rounder:20px;--control:32px;
+  --fast:140ms;--slow:260ms;--ease:cubic-bezier(.2,.8,.2,1);
+}
+@media(pointer:coarse){:root{--control:44px;--small:14px;--text:16px}} /* 16px keeps a phone from zooming in on a field */
+@media(prefers-reduced-motion:reduce){:root{--fast:0s;--slow:0s}*{animation:none!important}}
+
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:var(--text)/1.6 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:is(h1,h2,h3){font-size:var(--text);font-weight:600;line-height:1.4;text-wrap:balance}
+a{color:var(--accent);border-radius:var(--s1)}
+.dim{color:var(--dim)}.danger{color:var(--danger)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes pulse{to{opacity:.35}}
+
+/* Controls light up instead of getting a ring. Whatever is no control here still gets one. */
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);flex:none;height:var(--control);padding:0 var(--s3);border:0;border-radius:var(--round);background:var(--raised);color:var(--fg);font-size:var(--small);font-weight:500;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background var(--fast),color var(--fast),opacity var(--fast),transform var(--fast) var(--ease)}
+.button:hover{background:color-mix(in srgb,var(--raised),white 9%)}
+.button:focus-visible{outline:0;background:color-mix(in srgb,var(--raised),white 24%);color:var(--fg)}
+.button:active{transform:scale(.96)}
+.button:disabled{opacity:.4;cursor:default;transform:none}
+.button.quiet{background:none;color:var(--dim)}
+.button.quiet:hover{background:var(--raised);color:var(--fg)}
+.button.quiet:focus-visible{background:color-mix(in srgb,var(--raised),white 24%);color:var(--fg)}
+.button.primary{background:var(--accent);color:var(--on-accent)}
+.button.primary:hover{background:color-mix(in srgb,var(--accent),white 18%)}
+.button.primary:focus-visible{background:#fff;color:var(--on-accent)}
+.button.icon{width:var(--control);padding:0}
+
+.field{display:grid;gap:var(--s1);color:var(--dim);font-size:var(--small)}
+.input{width:100%;min-height:calc(var(--control) + 6px);padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--round);background:var(--bg);color:var(--fg);font-size:var(--text);line-height:1.4;transition:border-color var(--fast)}
+.input:hover{border-color:var(--line-lit)}
+.input:focus{outline:0;border-color:var(--dim)}
+.input::placeholder{color:var(--dim)}
+textarea.input{resize:none;field-sizing:content;max-height:40dvh}
+
+/* How something is: a small light, always with a word beside it. */
+.light{flex:none;width:8px;height:8px;border-radius:50%;background:var(--good)}
+.light.busy{background:var(--busy);animation:pulse .7s infinite alternate}
+.light.waiting{background:none;border:1.5px solid var(--dim)}
+.light.failed{background:var(--danger)}
+.steps{display:flex;gap:6px}
+.steps i{width:8px;height:8px;border-radius:50%;background:var(--line-lit);transition:background var(--slow) var(--ease)}
+.steps .on{background:var(--good)}
+.steps .now{background:var(--busy);animation:pulse .7s infinite alternate}
+.meter{height:6px;border-radius:3px;background:linear-gradient(var(--accent) 0 0) 0/var(--used,0%) 100% no-repeat var(--raised)}
+.meter.full{background-image:linear-gradient(var(--danger) 0 0)}
+
+/* A card is one thing: its name, how it is, at most three points. The name is the button, and all of the card can be tapped. */
+.card{position:relative;border:1px solid var(--line);border-radius:var(--rounder);background:var(--surface);overflow:hidden;animation:rise var(--slow) var(--ease);transition:background var(--fast)}
+.card:has(.open:is(:hover,:focus-visible)){background:var(--raised)}
+.card:has(.open:focus-visible){border-color:var(--dim)}
+.card .top{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:var(--s2) var(--s4);font-size:var(--small);line-height:1.4}
+.card .open{flex:1;min-width:0;padding:0;border:0;background:none;font-weight:500;text-align:left;cursor:pointer;outline:0}
+.card .open::after{content:"";position:absolute;inset:0}
+.card .top small{flex:none;color:var(--dim);font-size:var(--small);font-variant-numeric:tabular-nums}
+.card .top .button{position:relative;z-index:1;margin-right:calc(-1*var(--s2))}
+.card .steps{padding:0 var(--s4) var(--s4) 32px}
+.card ul{display:grid;gap:var(--s1);margin:0;padding:0 var(--s4) var(--s4);list-style:none;font-size:var(--small);line-height:1.5}
+.card li{padding-left:var(--s4);background:radial-gradient(circle,var(--dim) 2px,transparent 2.5px) 0/8px 100% no-repeat;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card.over{background:none}
+.card.over :is(.open,.light){opacity:.65}
+.card.over small{color:var(--good);opacity:.85}
+
+/* Rows that open. */
+.list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--round);overflow:hidden}
+.list>li+li{border-top:1px solid var(--line)}
+.list summary{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:var(--s2) var(--s3);line-height:1.4;list-style:none;cursor:pointer;outline:0;transition:background var(--fast)}
+.list summary::-webkit-details-marker{display:none}
+.list summary:hover{background:var(--raised)}
+.list summary:focus-visible{background:color-mix(in srgb,var(--raised),white 14%)}
+.list summary::before{content:"";flex:none;width:7px;height:7px;margin:0 var(--s1);border:solid var(--dim);border-width:1.75px 1.75px 0 0;rotate:45deg;transition:rotate var(--fast) var(--ease)}
+.list [open]>summary::before{rotate:135deg}
+.list b{font-weight:500}
+.list small{margin-left:auto;color:var(--dim);font-size:var(--small)}
+.list .more{padding:0 var(--s3) var(--s3) 34px;color:var(--dim);font-size:var(--small)}
+
+/* A popup is a <dialog>: the browser keeps the keyboard inside, closes on Escape and gives the focus back. */
+.modal{width:min(960px,100vw - 2*var(--s6));max-width:none;max-height:84dvh;margin:8dvh auto auto;padding:0;border:1px solid var(--line);border-radius:var(--rounder);background:var(--surface);color:inherit;box-shadow:0 24px 80px rgb(0 0 0/.5);overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease),overlay var(--slow) allow-discrete,display var(--slow) allow-discrete}
+.modal.small{width:min(400px,100vw - 2*var(--s6))}
+.modal[open]{display:flex;flex-direction:column;opacity:1;transform:none}
+.modal::backdrop{background:rgb(0 0 0/.55);backdrop-filter:blur(6px);opacity:0;transition:opacity var(--slow),overlay var(--slow) allow-discrete,display var(--slow) allow-discrete}
+.modal[open]::backdrop{opacity:1}
+@starting-style{.modal[open]{opacity:0;transform:translateY(12px) scale(.98)}.modal[open]::backdrop{opacity:0}}
+.modal>header{display:flex;align-items:center;gap:var(--s2);flex:none;padding:var(--s3) var(--s3) var(--s3) var(--s4)}
+.modal>header>:first-child{margin-right:auto}
+.modal>.body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);padding:0 var(--s4) var(--s4);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--raised) transparent}
+.choice{display:flex;gap:var(--s2)}
+.choice .button{flex:1}
+@media(max-width:600px){
+  .modal.small{width:100vw}
+  .modal{width:100vw;max-height:88dvh;margin:auto 0 0;border-width:1px 0 0;border-radius:var(--rounder) var(--rounder) 0 0;transform:translateY(100%)}
+  .modal>.body{padding-bottom:max(var(--s4),env(safe-area-inset-bottom))}
+  @starting-style{.modal[open]{transform:translateY(100%)}}
+}
+
+/* Something is on its way: its shape first, or three dots. */
+.shape{display:block;height:48px;border-radius:var(--round);background:var(--raised);animation:pulse .7s infinite alternate}
+.dots{display:inline-flex;align-items:center;gap:var(--s1);height:1.6em}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:pulse .6s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
